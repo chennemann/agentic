@@ -353,9 +353,10 @@ data class OrchestrationThreadLineage(
     val parentThreadId: String? = null,
     val relationshipToParent: String? = null,
     val rootThreadId: String? = null,
-    val sideChat: Boolean = false
+    val sideChat: Boolean = false,
+    val workflowStep: Boolean = false
 ) {
-    val isNested: Boolean get() = relationshipToParent == "subagent" || sideChat
+    val isNested: Boolean get() = relationshipToParent == "subagent" || sideChat || workflowStep
 }
 
 @Serializable

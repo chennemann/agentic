@@ -18,7 +18,10 @@ class ThreadLineageTest {
         val side = thread("side", "root", "fork").copy(
             lineage = OrchestrationThreadLineage("root", "fork", "root", sideChat = true),
         )
-        val model = ThreadLineage(listOf(root, child, nested, fork, side))
+        val workflow = thread("workflow").copy(
+            lineage = T3Json.decodeFromString("""{"rootThreadId":"workflow","workflowStep":true}"""),
+        )
+        val model = ThreadLineage(listOf(root, child, nested, fork, side, workflow))
         assertEquals(listOf("root", "fork"), model.conversations.map { it.id })
         assertEquals(listOf("child", "nested", "side"), model.subagents["root"]?.map { it.id })
         assertTrue(model.hasAttention("root"))
@@ -35,7 +38,10 @@ class ThreadLineageTest {
 
     @Test
     fun `lineage survives projection cache serialization`() {
-        val original = thread("child", "root").copy(creationSource = "provider")
+        val original = thread("child", "root").copy(
+            creationSource = "provider",
+            lineage = OrchestrationThreadLineage(rootThreadId = "child", workflowStep = true),
+        )
         val restored = T3Json.decodeFromString<OrchestrationThreadShell>(T3Json.encodeToString(original))
         assertEquals(original, restored)
     }

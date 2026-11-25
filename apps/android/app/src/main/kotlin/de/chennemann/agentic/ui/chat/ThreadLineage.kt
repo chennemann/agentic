@@ -6,7 +6,7 @@ import de.chennemann.agentic.t3.contract.OrchestrationThreadShell
 internal class ThreadLineage(threads: List<OrchestrationThreadShell>) {
     private val byId = threads.associateBy { it.id }
     private val owners = threads.associate { it.id to owner(it) }
-    val conversations = threads.filter { owners[it.id] == it.id }
+    val conversations = threads.filter { owners[it.id] == it.id && it.lineage?.workflowStep != true }
     val subagents = threads.filter { owners[it.id] != it.id }.groupBy { owners.getValue(it.id) }
 
     fun hasAttention(threadId: String): Boolean = subagents[threadId].orEmpty().any {
