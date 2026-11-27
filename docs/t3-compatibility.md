@@ -1,8 +1,8 @@
 # T3 Code compatibility
 
-Agentic targets [T3 Code v0.1.12-fork.1](https://github.com/chennemann/t3code/releases/tag/v0.1.12-fork.1),
-commit `442933eecac2c647143047f9fdbc8e191d9cb3a7`, based on upstream v0.1.12
-(`ca81b7b97a1c4b91e5ac25768d0f6629f37732fd`). The machine-readable reference is
+Agentic targets [T3 Code v0.1.13-fork.1](https://github.com/chennemann/t3code/releases/tag/v0.1.13-fork.1),
+commit `45913510b3104edb8a100bf2ac2c9223a3a2de51`, based on upstream v0.1.13
+(`bc0f04da94f64b5e487c598761a43b4cf06b2ac9`). The machine-readable reference is
 [`t3-contracts/upstream.json`](../apps/android/t3-contracts/upstream.json).
 The release tag resolves to that fork commit; both the recorded compatibility and
 release workflows succeeded at that commit.
@@ -135,6 +135,20 @@ profile identity. It does not add native workflow management, multi-repository
 selection, Issues, linked-thread browsing, Apple Speech or MCP sign-in controls.
 Agentic's direct token pairing remains supported; it does not acquire the separate
 device-key renewal flow merely by updating its server reference.
+
+## v0.1.13 changes
+
+Protocol 2 and all 52 RPC methods currently used by Agentic remain supported. The release
+adds optional terminal paste phases, process-conditional writes and snapshot sequence-state
+negotiation. Agentic does not opt into the new sequence-state format, so the server keeps its
+compatible text replay. Existing nonempty writes remain valid. The existing turn-start queue
+flag still goes through the server's explicit queue mode; new internal queue fields are additive.
+
+Workflow subjects and concurrency pools, per-folder provider mode limits and approval push hooks
+add fields or methods. Existing projection decoding tolerates them. This pin does not add native
+workflow controls, the upstream Android inspector, device-stop controls, a provider-mode-limit
+picker or the new terminal negotiation. The separately shipped upstream mobile app has its own UI.
+Existing image annotations, galleries, ghx profile routing and workflow-step lineage are preserved.
 
 ## Validation and delivery
 
