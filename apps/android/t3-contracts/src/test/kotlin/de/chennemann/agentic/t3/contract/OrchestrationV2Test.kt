@@ -104,6 +104,26 @@ class OrchestrationV2Test {
     }
 
     @Test
+    fun `thread tool switches survive cached projections and can return to settings defaults`() {
+        val initial = T3Json.decodeFromString<V2Projection>(projection())
+        val switches = json("""{"mcpServers":{"context7":false},"skills":{"review":true}}""")
+        val changedThread = JsonObject(initial.thread + ("toolOverrides" to switches))
+        val changed = initial.apply(V2EventPayload("thread.tool-overrides-updated", changedThread))
+        assertEquals(switches, changed.thread["toolOverrides"])
+
+        val cached = T3Json.decodeFromString<V2Projection>(
+            T3Json.encodeToString(V2Projection.serializer(), changed)
+        )
+        assertEquals(switches, cached.thread["toolOverrides"])
+        assertEquals("Hello", cached.detail().messages.single().text)
+        val resetThread = JsonObject(cached.thread - "toolOverrides")
+        val reset = cached.apply(V2EventPayload("thread.tool-overrides-updated", resetThread))
+        assertEquals(resetThread, reset.thread)
+        assertFalse(reset.thread.containsKey("toolOverrides"))
+        assertEquals(initial.updatedAt, reset.updatedAt)
+    }
+
+    @Test
     fun `snapshot and events preserve visible history reasoning and unknown activities`() {
         val projection = projection()
         val snapshot = V2Orchestration.threadItem(

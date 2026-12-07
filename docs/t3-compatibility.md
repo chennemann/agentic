@@ -1,8 +1,8 @@
 # T3 Code compatibility
 
-Agentic targets [T3 Code v0.1.13-fork.1](https://github.com/chennemann/t3code/releases/tag/v0.1.13-fork.1),
-commit `45913510b3104edb8a100bf2ac2c9223a3a2de51`, based on upstream v0.1.13
-(`bc0f04da94f64b5e487c598761a43b4cf06b2ac9`). The machine-readable reference is
+Agentic targets [T3 Code v0.1.14-fork.2](https://github.com/chennemann/t3code/releases/tag/v0.1.14-fork.2),
+commit `906a13c85a7f99fb31cb806ad624ef77724feb83`, based on upstream v0.1.14
+(`c0eed7328db2609e5a535be704e90638aef1c111`). The machine-readable reference is
 [`t3-contracts/upstream.json`](../apps/android/t3-contracts/upstream.json).
 The release tag resolves to that fork commit; both the recorded compatibility and
 release workflows succeeded at that commit.
@@ -149,6 +149,32 @@ add fields or methods. Existing projection decoding tolerates them. This pin doe
 workflow controls, the upstream Android inspector, device-stop controls, a provider-mode-limit
 picker or the new terminal negotiation. The separately shipped upstream mobile app has its own UI.
 Existing image annotations, galleries, ghx profile routing and workflow-step lineage are preserved.
+
+## v0.1.14 changes
+
+Protocol 2 and all 52 production RPC method names used by this compatibility client remain
+supported at the exact release commit. Per-thread tool overrides, linked-environment handoff,
+host-pressure notices, question selection limits and PR metadata add optional fields or methods.
+Per-thread tool-switch events replace the cached thread, including returning to settings defaults,
+without dropping message history or changing conversation recency. Opaque payloads and
+unknown-field decoding tolerate the other additions; no cache schema migration or legacy
+transport fallback is required. Agentic keeps its existing
+terminal replay negotiation, queued-message editing, annotations, galleries, certificate
+selection and GitHub profile identity.
+
+This pin does not add upstream React Native font/model-favorite/sidebar UI, native MCP-server
+management, the Labs MCP gateway editor, linked-environment handoff controls or drawing arrows
+and text to Agentic. The vendored native primitive manifests remain provenance records rather
+than server-release pins. The independent development checkout and unrelated Android work are
+preserved.
+
+The follow-up fork revision repairs foreign-MCP replay fixtures and makes complete credential-free
+Claude and Codex request dry runs part of release validation.
+
+The recorded compatibility run passed on the exact fork commit. Publication verification checked
+the stable/latest release, tag SHA, Windows and Linux asset sizes and hashes, updater manifests,
+packaged GitHub updater targets and bundled WSL runtime. Manual Browser verification is waived
+for this maintenance task; automated Chromium and production web build/boot checks passed.
 
 ## Validation and delivery
 
