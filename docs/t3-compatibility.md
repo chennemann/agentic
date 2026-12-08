@@ -1,8 +1,8 @@
 # T3 Code compatibility
 
-Agentic targets [T3 Code v0.1.14-fork.2](https://github.com/chennemann/t3code/releases/tag/v0.1.14-fork.2),
-commit `906a13c85a7f99fb31cb806ad624ef77724feb83`, based on upstream v0.1.14
-(`c0eed7328db2609e5a535be704e90638aef1c111`). The machine-readable reference is
+Agentic targets [T3 Code v0.1.15-fork.1](https://github.com/chennemann/t3code/releases/tag/v0.1.15-fork.1),
+commit `08ad017c5ad075a94d7a259a7c4a5f0f66cba4ca`, based on upstream v0.1.15
+(`4a68c84103da3859d8b363a009216590b1b795ed`). The machine-readable reference is
 [`t3-contracts/upstream.json`](../apps/android/t3-contracts/upstream.json).
 The release tag resolves to that fork commit; both the recorded compatibility and
 release workflows succeeded at that commit.
@@ -175,6 +175,27 @@ The recorded compatibility run passed on the exact fork commit. Publication veri
 the stable/latest release, tag SHA, Windows and Linux asset sizes and hashes, updater manifests,
 packaged GitHub updater targets and bundled WSL runtime. Manual Browser verification is waived
 for this maintenance task; automated Chromium and production web build/boot checks passed.
+
+## v0.1.15 changes
+
+Protocol 2 and all 52 production RPC method names used by this compatibility client remain
+supported at the exact release commit. New compact shell rows and deltas, sparse settings,
+streamed text deltas, compact settled item bodies and deferred full turns require separate
+client opt-ins. Agentic keeps its existing bounded snapshot, compact turn-item, deduplicated
+body and compact-ID negotiation; it does not request the new formats. Terminal attachment
+continues to request the compatible full snapshot without incremental replay coordinates.
+
+Environment names, active ordering metadata, subagent counts and checkpoint/handoff metadata
+are additive. Unknown fields remain tolerated. No projection migration, provider-specific
+branch or legacy transport fallback is required. Existing annotation, queued-edit, profile,
+settings and connection contracts remain available. The vendored native primitive manifests
+continue to record provenance rather than the target server release.
+
+This pin does not port upstream mobile camera attachments, bulk triage, project folders,
+read-aloud controls, streaming haptics or the T3 Connect approval/discovery UI into Agentic.
+Those are separate client features. Source review confirms the new upstream wire formats
+remain opt-in; local checks and exact-commit CI do not establish paid-provider or live-server
+behavior. Manual Browser verification remains waived for this maintenance task.
 
 ## Validation and delivery
 

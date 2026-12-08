@@ -1,10 +1,10 @@
 {
   "repository": "https://github.com/chennemann/t3code",
-  "release": "v0.1.14-fork.2",
-  "revision": "906a13c85a7f99fb31cb806ad624ef77724feb83",
-  "upstreamRelease": "v0.1.14",
-  "upstreamRevision": "c0eed7328db2609e5a535be704e90638aef1c111",
+  "release": "v0.1.15-fork.1",
+  "revision": "08ad017c5ad075a94d7a259a7c4a5f0f66cba4ca",
+  "upstreamRelease": "v0.1.15",
+  "upstreamRevision": "4a68c84103da3859d8b363a009216590b1b795ed",
   "orchestrationProtocol": 2,
-  "compatibilityRun": "https://github.com/chennemann/t3code/actions/runs/47831710771",
-  "releaseRun": "https://github.com/chennemann/t3code/actions/runs/47832688864"
+  "compatibilityRun": "https://github.com/chennemann/t3code/actions/runs/48018646357",
+  "releaseRun": "https://github.com/chennemann/t3code/actions/runs/48019604703"
 }
